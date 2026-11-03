@@ -1,5 +1,17 @@
 """
-Ned controller (Task 1.A). 
+Ned controller for Task 1.A (world: worlds/articulated.wbt).
+ 
+Moves the arm to each set of joint values, waits until it settles and records the TCP
+position from the supervisor. The actual work is done in webots_utils/arm_runner.py, which is
+shared with the SCARA controller. This file just gives the Ned's details: joint_1, joint_2
+and joint_3 are the active joints (radians) and the wrist joints 4 to 6 are held at 0.
+On the Ned, joint_1 = 0 points along +y.
+ 
+The joint values come from controllerArgs (see arm_runner.py). If there are none it reads
+data/fk_check/ned_joints.csv, and if that file doesn't exist it runs DEMO_CONFIGS below
+(all elbow-up, joint_3 >= 0). The robot needs supervisor TRUE and DEF TCP in its tcpSlot.
+ 
+  AI- assisted and has been reviewed
 """
 
 import os

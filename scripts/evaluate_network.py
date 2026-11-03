@@ -1,21 +1,22 @@
 """
-Task 4.A 
-
-For each model (small, medium, large) and each arm (Ned, SCARA), for every test sample:
-    target xyz -> network -> normalised joints -> de-normalise (robot limits) -> our FK -> reached xyz
-and two kinds of error are computed:
-
-  * Position error [m]: Euclidean distance between the target and the reached position,
-        e = sqrt((x_t - x_p)^2 + (y_t - y_p)^2 + (z_t - z_p)^2)
-  * Joint errors, per joint, between the test set's true joint value and the predicted one:
-        revolute joints (rad):   e = atan2(sin(q_true - q_pred), cos(q_true - q_pred))
-            (the angle difference wrapped to [-pi, pi], so e.g. 3.1 and -3.1 rad count as close)
-        prismatic joint (m^2):   e = (d_true - d_pred)^2      (SCARA shaft_linear_motor only)
-    Ned: all 3 joints revolute. SCARA: q1, q2 revolute, the 3rd output is the prismatic shaft.
-Outputs:
-    data/eval/test_position_errors.csv     model, arm, n, mean_mm, std_mm, median_mm, max_mm
-    data/eval/test_joint_errors.csv        model, arm, joint, kind, unit, mean, std, mean_abs
-    data/eval/test_samples_<model>_<arm>.csv   per-sample errors (for histograms / plots)
+Task 4.A: tests the three trained models on the test sets, without Webots.
+ 
+For every test sample we give the target x, y, z to the network, de-normalise the predicted
+joints, put them through our FK and compare where the TCP ends up with the target.
+ 
+Errors:
+- position error: Euclidean distance between the target and the reached position (in mm)
+- revolute joints: atan2(sin(q_true - q_pred), cos(q_true - q_pred)), which wraps the
+  difference into [-pi, pi]
+- prismatic joint (only the SCARA shaft): (d_true - d_pred)^2, in m^2
+ 
+This gives 6 position-error sets (3 models x 2 arms) and 18 joint-error sets (3 x 2 x 3), each
+with a mean and std. We also save the mean absolute joint error, because positive and
+negative errors cancel each other out in the normal mean.
+ 
+Results go to data/eval/: test_position_errors.csv, test_joint_errors.csv, and
+test_samples_<model>_<arm>.csv with the error of every sample (for plots).
+Run: python scripts/evaluate_network.py
 
 AI- assisted and has been reviewed
 

@@ -8,6 +8,9 @@ Input: the 3 active joints,
 
 Output: (x, y, z) of the TCP in metres. 
 
+Formula from the spec:   p = a + Rz(q1) (b + Rz(q2) c)
+with a = (0.060, 0, 0.220), b = (0.310, 0.005, -0.004) and c = (0.2545, -0.005, q4 - 0.034).
+
 AI- assisted and has been reviewed
 """
 

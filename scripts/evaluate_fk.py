@@ -1,15 +1,18 @@
 """
-Task 1.C
-
-For every row of data/fk_check/<robot>_webots.csv (written by the controllers):
-    error = TCP measured by the supervisor - TCP predicted by our FK
-This is computed for two sets of FK inputs:
-    FK(commanded joints)  total error = FK model error + the arm not exactly reaching the target
-    FK(measured joints)   leaves out joint tracking: FK of the PositionSensor readings
-For each set the script prints, in millimetres:
-    the per-axis mean and std. The mean is the constant part of the error (bias) and
-      the std is the part that changes from pose to pose;
-    the Euclidean error: mean, std, median and max.
+Task 1.C: compares our FK with the TCP positions measured in Webots.
+ 
+Reads data/fk_check/<robot>_webots.csv (made by the controllers) and for each pose works out
+error = measured TCP - FK TCP, in mm. We do this twice: once with the joint values we
+commanded, and once with the joint sensor readings. The second one removes any error from a
+joint not quite reaching its target, so what's left is the error of the FK model itself.
+ 
+It prints the mean and std for each axis (a mean that isn't 0 means a constant offset) and
+the mean, std, median and max of the Euclidean error. Only poses that settled are used; the
+ones that didn't (e.g. the SCARA shaft on the floor) are listed separately. For the Ned it
+also compares the plain model (tilt = 0) with our final model that includes the tilt.
+ 
+Per-pose errors are saved to data/fk_check/<robot>_fk_errors.csv.
+Run: python scripts/evaluate_fk.py
 
 AI- assisted and has been reviewed
 """

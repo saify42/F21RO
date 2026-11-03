@@ -1,16 +1,22 @@
 """
-Task 1.B - Forward kinematics (FK) of the Ned 
-
-Input: the 3 active joints, in coursework order [rad]
-    q1 = joint_1  waist/base yaw   -2.8 .. +2.8   (q1 = 0 faces +y, not +x)
-    q2 = joint_2  shoulder pitch   -0.8 .. +0.8   (+ tips the upper arm forward)
-    q3 = joint_3  elbow pitch      -1.5 .. +1.3   (+ bends the forearm down = elbow-up side)
-    The wrist joints (joint_4..6) are fixed at 0. They sit after the TCP, so they
-    cannot move it and are not inputs.
-
-Output: (x, y, z) of the TCP in metres. The TCP is TeachingNed's tcpSlot: the end
-of the link from the elbow to the first wrist motor. Coordinates are in the Ned's
-own frame, which is the frame the supervisor reports with tcp.getPose(arm).
+Task 1.B: forward kinematics for the Ned.
+ 
+fk_ned(q1, q2, q3) takes joint_1, joint_2 and joint_3 in radians and returns the TCP
+position (x, y, z) in metres, in the robot's own frame (the same frame the supervisor uses).
+The wrist joints are fixed at 0 and come after the TCP, so they are not inputs.
+ 
+joint_2 and joint_3 both pitch about horizontal axes, so the arm moves in a vertical plane.
+First we work out the reach r and height h of the TCP in that plane, using the offsets from
+the spec: (A, B) is shoulder to elbow and (U, V) is elbow to TCP. The forearm angle is q2 + q3
+because the forearm is attached to the upper arm.
+ 
+    r = B cos(q2) + A sin(q2) + V cos(q2+q3) + U sin(q2+q3)
+    h = A cos(q2) - B sin(q2) + U cos(q2+q3) - V sin(q2+q3)
+ 
+Then joint_1 rotates the plane around z. On the Ned q1 = 0 points along +y instead of +x,
+so (ignoring the tilt below):
+ 
+    x = -r sin(q1)     y = r cos(q1)     z = H + h      (H = 0.1715 m)
 
 AI- assisted and has been reviewed
 """

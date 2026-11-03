@@ -1,22 +1,20 @@
 """
-Task 4.B - evaluate the trained networks in Webots 
-
-Step 1  export: for the FIRST 100 test samples of each arm, predict the joints with each model and
-        write them as controller input, one CSV per (model, arm), header = the motor names:
-            data/eval/webots_in_<model>_<arm>.csv     Ned: joint_1,joint_2,joint_3
-                                                      SCARA: base_arm_motor,arm_motor,shaft_linear_motor
-Step 2  run Webots: set the Robot node's controllerArgs in the world file (articulated.wbt for the
-        Ned, scara.wbt for the SCARA) to e.g.
-            --input data/eval/webots_in_large_ned.csv --output data/eval/webots_out_large_ned.csv --quit
-        and run the simulation; repeat for every (model, arm). The export step prints the 6 lines.
-Step 3  compare: for every webots_out_<model>_<arm>.csv found, match each row to its target by the
-        `sample` index (= row of the input file = test sample index) and compute
-            position error = |TCP measured by the supervisor - target xyz|   [mm]
-        Samples that did not settle (`settled` = 0, e.g. a link blocked by the floor or the robot itself)
-        are reported separately and left out of the statistics.
-        Writes data/eval/webots_position_errors.csv and per-sample webots_errors_<model>_<arm>.csv.
-
-        AI- assisted and has been reviewed
+Task 4.B: checks the trained models in Webots, using the first 100 test samples per arm.
+ 
+1. export: predicts the joints for each model and arm, writes them to
+   data/eval/webots_in_<model>_<arm>.csv and prints the controllerArgs to use.
+2. In Webots: put a printed line into the controllerArgs of articulated.wbt (Ned) or
+   scara.wbt (SCARA) and run the world. Do this for all 6. The controller saves the
+   measured TCP to webots_out_<model>_<arm>.csv.
+3. compare: matches each result to its target by sample number and works out the Euclidean
+   distance between the measured TCP and the target, in mm. Samples that didn't settle are
+   listed separately and not included in the mean and std.
+ 
+The difference from Task 4.A is that the final position comes from the simulator, not from
+our FK.
+Run: python scripts/webots_eval.py export   then   python scripts/webots_eval.py compare
+ 
+  AI- assisted and has been reviewed
 
 
 """

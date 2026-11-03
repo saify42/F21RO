@@ -1,5 +1,18 @@
 """
-SCARA controller (Task 1.A)
+SCARA controller for Task 1.A (world: worlds/scara.wbt).
+ 
+Moves the arm to each set of joint values, waits until it settles and records the TCP
+position from the supervisor. The actual work is done in webots_utils/arm_runner.py, which is
+shared with the Ned controller. This file just gives the SCARA's details: base_arm_motor and
+arm_motor (radians) and shaft_linear_motor (metres, 0 = up, -0.2 = down) are the active
+joints, and shaft_rotation_motor is held at 0 because we ignore it.
+ 
+The joint values come from controllerArgs (see arm_runner.py). If there are none it reads
+data/fk_check/scara_joints.csv, and if that file doesn't exist it runs DEMO_CONFIGS below
+(all elbow-up with arm_motor >= 0, and the shaft kept above the floor). The robot needs
+supervisor TRUE and DEF TCP in its handSlot.
+ 
+  AI- assisted and has been reviewed
 """
 
 import os
