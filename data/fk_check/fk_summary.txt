@@ -1,0 +1,71 @@
+﻿
+=== NED: 207 samples, 202 settled. Statistics use the settled samples. ===
+  error = Webots - FK     mean_x   mean_y   mean_z |   std_x   std_y   std_z | |e|mean     std  median      max   [mm]
+ CW offsets only (tilt = 0)
+  FK(commanded joints)     0.039    0.025   -0.035 |   0.162   0.192   0.120 |   0.221   0.179   0.219    2.221
+  FK(measured joints)      0.039    0.025   -0.035 |   0.162   0.191   0.120 |   0.221   0.178   0.219    2.205
+ final model (with PROTO arm-plane tilt)
+  FK(commanded joints)     0.005    0.006   -0.035 |   0.056   0.099   0.120 |   0.061   0.158   0.046    2.221
+  FK(measured joints)      0.005    0.006   -0.035 |   0.056   0.098   0.120 |   0.061   0.157   0.046    2.205
+ 5 largest errors among settled samples (final model) [mm]:
+   sample   78  cmd=[-0.4312, 0.7317, 1.2872]  meas-cmd=[0.0, -0.0001, -0.0001]  |e| FK(cmd)=2.221  FK(meas)=2.205  e(meas)=(0.669, 1.385, 1.580)
+   sample  168  cmd=[1.4195, 0.5655, 1.1696]  meas-cmd=[-0.0, 0.0, 0.0]  |e| FK(cmd)=0.654  FK(meas)=0.649  e(meas)=(0.425, -0.048, 0.488)
+   sample   73  cmd=[2.796, 0.5376, 1.2132]  meas-cmd=[0.0, -0.0, -0.0]  |e| FK(cmd)=0.165  FK(meas)=0.162  e(meas)=(-0.055, -0.124, 0.089)
+   sample  118  cmd=[-2.1947, 0.5955, 0.9041]  meas-cmd=[0.0, 0.0, 0.0]  |e| FK(cmd)=0.088  FK(meas)=0.086  e(meas)=(-0.051, 0.052, -0.046)
+   sample  122  cmd=[2.0404, 0.747, -0.7185]  meas-cmd=[-0.0, 0.0, 0.0]  |e| FK(cmd)=0.048  FK(meas)=0.047  e(meas)=(-0.001, -0.000, -0.047)
+ 5 sample(s) did NOT settle at the commanded joints:
+   sample   43  cmd=[-0.2591, 0.7261, 0.9524]  meas-cmd=[0.0, -0.0003, -0.0003]  |e| FK(cmd)=5.783  FK(meas)=5.683  e(meas)=(1.013, 3.768, 4.132)
+   sample   49  cmd=[-2.6909, 0.6866, 0.9604]  meas-cmd=[0.0001, 0.0, 0.0002]  |e| FK(cmd)=4.142  FK(meas)=4.113  e(meas)=(-1.132, 2.611, 2.969)
+   sample   61  cmd=[-1.5179, 0.6487, 0.907]  meas-cmd=[0.0, -0.0001, -0.0001]  |e| FK(cmd)=2.310  FK(meas)=2.265  e(meas)=(1.550, 0.091, 1.649)
+   sample   93  cmd=[-1.3149, 0.6932, 0.9664]  meas-cmd=[0.0002, 0.0, 0.0002]  |e| FK(cmd)=4.294  FK(meas)=4.262  e(meas)=(-2.887, -0.576, 3.082)
+   sample  113  cmd=[-1.9345, 0.6878, 0.9209]  meas-cmd=[0.0002, -0.0, 0.0001]  |e| FK(cmd)=3.219  FK(meas)=3.200  e(meas)=(-1.679, 0.871, 2.581)
+ Per-sample errors saved to data\fk_check\ned_fk_errors.csv
+
+=== SCARA: 207 samples, 172 settled. Statistics use the settled samples. ===
+  error = Webots - FK     mean_x   mean_y   mean_z |   std_x   std_y   std_z | |e|mean     std  median      max   [mm]
+ final model
+  FK(commanded joints)     0.002   -0.001   -0.115 |   0.024   0.022   0.029 |   0.121   0.020   0.119    0.309
+  FK(measured joints)      0.002   -0.001   -0.108 |   0.024   0.021   0.025 |   0.114   0.019   0.111    0.287
+ 5 largest errors among settled samples (final model) [mm]:
+   sample  122  cmd=[-0.5619, 0.7684, -0.1718]  meas-cmd=[0.0, 0.0, 0.0]  |e| FK(cmd)=0.309  FK(meas)=0.287  e(meas)=(0.211, 0.151, 0.123)
+   sample   99  cmd=[-0.3784, 0.6853, -0.1714]  meas-cmd=[-0.0, -0.0, 0.0]  |e| FK(cmd)=0.300  FK(meas)=0.286  e(meas)=(0.201, -0.192, 0.069)
+   sample  149  cmd=[-0.7259, 0.595, -0.1711]  meas-cmd=[-0.0, -0.0, 0.0]  |e| FK(cmd)=0.170  FK(meas)=0.164  e(meas)=(0.092, -0.132, 0.031)
+   sample    6  cmd=[0.0, 0.0, 0.0]  meas-cmd=[0.0, -0.0, -0.0]  |e| FK(cmd)=0.120  FK(meas)=0.112  e(meas)=(-0.001, -0.008, -0.112)
+   sample    0  cmd=[0.0, 0.0, 0.0]  meas-cmd=[0.0, -0.0, -0.0]  |e| FK(cmd)=0.120  FK(meas)=0.112  e(meas)=(-0.001, -0.008, -0.112)
+ 35 sample(s) did NOT settle at the commanded joints:
+   sample    5  cmd=[0.0, 0.0, -0.2]  meas-cmd=[0.0001, -0.0, 0.0271]  |e| FK(cmd)=27.331  FK(meas)=0.359  e(meas)=(0.182, 0.173, 0.257)
+   sample    9  cmd=[-0.0134, 0.4863, -0.1814]  meas-cmd=[0.0, 0.0, 0.0085]  |e| FK(cmd)=8.727  FK(meas)=0.439  e(meas)=(-0.027, 0.359, 0.251)
+   sample   14  cmd=[-0.5538, -0.5103, -0.1761]  meas-cmd=[0.0, 0.0, 0.0032]  |e| FK(cmd)=3.450  FK(meas)=0.504  e(meas)=(0.360, 0.250, 0.249)
+   sample   25  cmd=[0.4703, -0.1648, -0.1852]  meas-cmd=[-0.0, -0.0, 0.0123]  |e| FK(cmd)=12.525  FK(meas)=0.578  e(meas)=(0.386, -0.344, 0.259)
+   sample   34  cmd=[-0.5007, -0.5415, -0.185]  meas-cmd=[0.0, 0.0, 0.0121]  |e| FK(cmd)=12.327  FK(meas)=0.526  e(meas)=(0.345, 0.310, 0.247)
+   sample   45  cmd=[-0.0091, -0.6965, -0.192]  meas-cmd=[0.0, 0.0, 0.0191]  |e| FK(cmd)=19.358  FK(meas)=0.249  e(meas)=(0.029, 0.003, 0.247)
+   sample   49  cmd=[0.2515, -0.3826, -0.192]  meas-cmd=[0.0, 0.0, 0.019]  |e| FK(cmd)=19.285  FK(meas)=0.326  e(meas)=(0.135, 0.153, 0.254)
+   sample   52  cmd=[0.1968, -0.0137, -0.1818]  meas-cmd=[0.0, 0.0, 0.0088]  |e| FK(cmd)=9.090  FK(meas)=0.443  e(meas)=(0.083, 0.353, 0.255)
+   sample   66  cmd=[0.6029, -0.064, -0.1765]  meas-cmd=[-0.0, -0.0, 0.0036]  |e| FK(cmd)=3.861  FK(meas)=0.488  e(meas)=(0.362, -0.201, 0.258)
+   sample   90  cmd=[0.3787, 0.6182, -0.1928]  meas-cmd=[-0.0, -0.0, 0.0199]  |e| FK(cmd)=20.153  FK(meas)=0.448  e(meas)=(0.366, -0.001, 0.258)
+   sample  109  cmd=[0.2713, 0.4062, -0.1902]  meas-cmd=[-0.0, -0.0, 0.0173]  |e| FK(cmd)=17.525  FK(meas)=0.455  e(meas)=(0.336, -0.167, 0.257)
+   sample  116  cmd=[0.1162, 0.3857, -0.182]  meas-cmd=[-0.0, -0.0, 0.009]  |e| FK(cmd)=9.310  FK(meas)=0.437  e(meas)=(0.291, -0.200, 0.257)
+   sample  125  cmd=[-0.196, 0.4825, -0.1972]  meas-cmd=[0.0, 0.0, 0.0243]  |e| FK(cmd)=24.552  FK(meas)=0.594  e(meas)=(0.379, 0.372, 0.265)
+   sample  130  cmd=[0.6063, -0.4625, -0.1874]  meas-cmd=[-0.0, -0.0, 0.0144]  |e| FK(cmd)=14.697  FK(meas)=0.576  e(meas)=(0.386, -0.341, 0.259)
+   sample  133  cmd=[-0.2856, -0.0122, -0.1806]  meas-cmd=[-0.0, -0.0, 0.0076]  |e| FK(cmd)=7.900  FK(meas)=0.420  e(meas)=(-0.077, -0.328, 0.250)
+   sample  138  cmd=[-0.1342, 0.7495, -0.1935]  meas-cmd=[-0.0, -0.0, 0.0205]  |e| FK(cmd)=20.787  FK(meas)=0.260  e(meas)=(0.072, -0.027, 0.248)
+   sample  142  cmd=[-0.1487, -0.5149, -0.1756]  meas-cmd=[0.0, 0.0, 0.0026]  |e| FK(cmd)=2.898  FK(meas)=0.252  e(meas)=(0.040, 0.011, 0.249)
+   sample  144  cmd=[0.2069, 0.1613, -0.1957]  meas-cmd=[0.0, 0.0, 0.0228]  |e| FK(cmd)=23.063  FK(meas)=0.492  e(meas)=(-0.226, 0.362, 0.244)
+   sample  145  cmd=[0.4187, -0.4257, -0.1748]  meas-cmd=[0.0, 0.0, 0.0019]  |e| FK(cmd)=2.206  FK(meas)=0.574  e(meas)=(0.367, 0.353, 0.265)
+   sample  151  cmd=[0.2351, -0.7872, -0.197]  meas-cmd=[-0.0, -0.0, 0.0241]  |e| FK(cmd)=24.363  FK(meas)=0.581  e(meas)=(0.368, -0.364, 0.263)
+   sample  155  cmd=[0.4059, 0.022, -0.1782]  meas-cmd=[-0.0, -0.0, 0.0053]  |e| FK(cmd)=5.543  FK(meas)=0.560  e(meas)=(0.371, -0.330, 0.258)
+   sample  156  cmd=[0.0056, 0.7394, -0.1913]  meas-cmd=[-0.0, -0.0, 0.0184]  |e| FK(cmd)=18.663  FK(meas)=0.544  e(meas)=(0.374, -0.303, 0.254)
+   sample  158  cmd=[-0.0613, 0.7703, -0.1878]  meas-cmd=[0.0, 0.0, 0.0149]  |e| FK(cmd)=15.170  FK(meas)=0.462  e(meas)=(-0.134, 0.367, 0.247)
+   sample  160  cmd=[-0.0142, 0.6801, -0.1853]  meas-cmd=[-0.0, -0.0, 0.0124]  |e| FK(cmd)=12.633  FK(meas)=0.296  e(meas)=(0.151, -0.041, 0.252)
+   sample  161  cmd=[-0.612, 0.1798, -0.1869]  meas-cmd=[0.0, 0.0, 0.0139]  |e| FK(cmd)=14.201  FK(meas)=0.511  e(meas)=(0.368, 0.244, 0.258)
+   sample  164  cmd=[-0.0676, 0.175, -0.1802]  meas-cmd=[0.0, 0.0, 0.0072]  |e| FK(cmd)=7.503  FK(meas)=0.430  e(meas)=(0.097, 0.333, 0.254)
+   sample  168  cmd=[-0.0679, -0.1395, -0.181]  meas-cmd=[-0.0, -0.0, 0.0081]  |e| FK(cmd)=8.323  FK(meas)=0.450  e(meas)=(-0.134, -0.352, 0.245)
+   sample  170  cmd=[-0.5071, 0.7022, -0.1866]  meas-cmd=[0.0, 0.0, 0.0136]  |e| FK(cmd)=13.912  FK(meas)=0.565  e(meas)=(0.373, 0.335, 0.261)
+   sample  171  cmd=[0.4844, -0.6752, -0.1807]  meas-cmd=[0.0, 0.0, 0.0078]  |e| FK(cmd)=8.034  FK(meas)=0.576  e(meas)=(0.378, 0.346, 0.262)
+   sample  184  cmd=[-0.2789, -0.2659, -0.1988]  meas-cmd=[-0.0, -0.0, 0.0259]  |e| FK(cmd)=26.113  FK(meas)=0.520  e(meas)=(-0.282, -0.363, 0.244)
+   sample  186  cmd=[-0.5229, 0.2211, -0.1939]  meas-cmd=[0.0, 0.0, 0.0209]  |e| FK(cmd)=21.200  FK(meas)=0.290  e(meas)=(0.131, 0.050, 0.253)
+   sample  189  cmd=[0.4042, 0.1122, -0.183]  meas-cmd=[-0.0, -0.0, 0.0101]  |e| FK(cmd)=10.352  FK(meas)=0.564  e(meas)=(0.381, -0.326, 0.257)
+   sample  201  cmd=[-0.6248, 0.6005, -0.1915]  meas-cmd=[0.0, 0.0, 0.0186]  |e| FK(cmd)=18.876  FK(meas)=0.536  e(meas)=(0.354, 0.308, 0.258)
+   sample  204  cmd=[-0.1202, -0.6388, -0.1958]  meas-cmd=[0.0, 0.0, 0.0229]  |e| FK(cmd)=23.164  FK(meas)=0.537  e(meas)=(0.370, 0.296, 0.253)
+   sample  206  cmd=[0.4848, 0.6968, -0.1824]  meas-cmd=[-0.0, -0.0, 0.0095]  |e| FK(cmd)=9.716  FK(meas)=0.516  e(meas)=(0.370, -0.261, 0.247)
+ Per-sample errors saved to data\fk_check\scara_fk_errors.csv
