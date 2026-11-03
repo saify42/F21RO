@@ -37,6 +37,14 @@ Robot {
   supervisor TRUE
 }
 DEF ARM TeachingNed {
+  controller "ned_controller"
+  controllerArgs [
+    "--input"
+    "data/eval/webots_in_small_ned.csv"
+    "--output"
+    "data/eval/webots_out_small_ned.csv"
+    "--quit"
+  ]
   supervisor TRUE
   tcpSlot [
     DEF TCP Pose {

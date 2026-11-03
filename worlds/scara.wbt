@@ -8,8 +8,8 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/project
 WorldInfo {
 }
 Viewpoint {
-  orientation -0.03219161520108626 -0.021763065329657126 0.9992447492472514 4.103453330185252
-  position 1.958304037130277 3.027942221754131 0.47471059290904066
+  orientation -0.13094052803579725 -0.08675913507770569 0.987586669917266 4.242122525104772
+  position 1.4339782415937101 3.0017204050338964 0.6002980868519737
 }
 TexturedBackground {
 }
@@ -19,11 +19,29 @@ Floor {
 }
 Robot {
   name "position"
-  controller "tcp_pose"
+  controller "<none>"
   supervisor TRUE
 }
 DEF ARM ScaraT6 {
-  controller "scara_simple"
+  hidden position_0_0 -0.5538074756822322
+  hidden translation_16 0.008968306290433416 0.03155576392884479 0
+  hidden rotation_16 0 0 -1 0.5538074756822323
+  hidden position_16_0 -0.5102938377871409
+  hidden translation_18 -0.0015503755309409515 0.0040560305725892126 0
+  hidden rotation_18 0 0 -1 0.5102938377871408
+  hidden position_18_0 -2.7489787882164032e-05
+  hidden rotation_27 0 0 -0.9999999999999999 2.7489795285621077e-05
+  hidden position_27_0 -0.17291896936100357
+  hidden translation_28 0 0 -0.17291896936100357
+  controller "scara_controller"
+  controllerArgs [
+    "--input"
+    "data/eval/webots_in_small_scara.csv"
+    "--output"
+    "data/eval/webots_out_small_scara.csv"
+    "--quit"
+  ]
+  supervisor TRUE
   staticBase TRUE
   handSlot [
     DEF TCP Pose {
