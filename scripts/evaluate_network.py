@@ -1,5 +1,5 @@
 """
-Task 4.A - evaluate the trained networks on the TEST sets, without the simulator.
+Task 4.A 
 
 For each model (small, medium, large) and each arm (Ned, SCARA), for every test sample:
     target xyz -> network -> normalised joints -> de-normalise (robot limits) -> our FK -> reached xyz
@@ -12,19 +12,13 @@ and two kinds of error are computed:
             (the angle difference wrapped to [-pi, pi], so e.g. 3.1 and -3.1 rad count as close)
         prismatic joint (m^2):   e = (d_true - d_pred)^2      (SCARA shaft_linear_motor only)
     Ned: all 3 joints revolute. SCARA: q1, q2 revolute, the 3rd output is the prismatic shaft.
-
-Mean and standard deviation are reported for the 6 position-error sets (3 models x 2 arms) and the
-18 joint-error sets (3 models x 2 arms x 3 joints). The revolute rows also give the mean ABSOLUTE
-error, because the signed errors can cancel out in the mean.
-
 Outputs:
     data/eval/test_position_errors.csv     model, arm, n, mean_mm, std_mm, median_mm, max_mm
     data/eval/test_joint_errors.csv        model, arm, joint, kind, unit, mean, std, mean_abs
     data/eval/test_samples_<model>_<arm>.csv   per-sample errors (for histograms / plots)
 
-Usage (from the project folder):  python scripts/evaluate_network.py [--models small medium large]
+AI- assisted and has been reviewed
 
-AI-assisted: first draft generated with Claude (Anthropic). Reviewed by: <names>
 """
 
 import argparse

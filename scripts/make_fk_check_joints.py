@@ -4,6 +4,9 @@ Task 1.C.
 Writes, for each robot:
     data/fk_check/ned_joints.csv     columns joint_1, joint_2, joint_3                      [rad]
     data/fk_check/scara_joints.csv   columns base_arm_motor, arm_motor, shaft_linear_motor  [rad, rad, m]
+
+    AI- assisted and has been reviewed
+
 """
 
 import argparse

@@ -11,6 +11,9 @@ For each dataset size this script
      and after each epoch records the training and validation MSE;
   4. keeps, for each combination, the weights of the epoch with the lowest validation MSE
   5. picks the combination with the lowest validation MSE and saves it as models/ik_<size>.json.
+
+  AI- assisted and has been reviewed
+
 """
 
 import argparse

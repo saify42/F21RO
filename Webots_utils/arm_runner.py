@@ -7,6 +7,9 @@ run_arm_controller(). For each set of joint values it:
   2. waits until the joints reach their targets and stop moving,
   3. reads the joint sensors and the TCP position from the supervisor,
      relative to the robot.
+
+     AI- assisted and has been reviewed
+
 """
 
 import argparse

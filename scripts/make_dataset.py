@@ -7,6 +7,9 @@ For each arm (Ned, SCARA) this script
   3. normalises the joint values to [-1, 1],
   4. splits them ~80/20 into training and validation sets, in 3 NESTED sizes,
   5. creates a separate test set that shares no samples with the others.
+  
+  AI- assisted and has been reviewed
+
 """
 
 import argparse

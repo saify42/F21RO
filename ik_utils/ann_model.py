@@ -1,6 +1,7 @@
 """
 The ONE inverse-kinematics network shared by both arms: input encoding,
 dataset loading, saving/loading a trained model and running it.
+AI- assisted and has been reviewed
 """
 
 import csv

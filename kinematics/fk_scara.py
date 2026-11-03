@@ -7,6 +7,8 @@ Input: the 3 active joints,
     q4 = shaft_linear_motor  shaft displacement   [m]    -0.200 .. 0.0
 
 Output: (x, y, z) of the TCP in metres. 
+
+AI- assisted and has been reviewed
 """
 
 import math

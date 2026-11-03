@@ -11,6 +11,8 @@ Input: the 3 active joints, in coursework order [rad]
 Output: (x, y, z) of the TCP in metres. The TCP is TeachingNed's tcpSlot: the end
 of the link from the elbow to the first wrist motor. Coordinates are in the Ned's
 own frame, which is the frame the supervisor reports with tcp.getPose(arm).
+
+AI- assisted and has been reviewed
 """
 
 import math

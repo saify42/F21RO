@@ -10,6 +10,8 @@ For each set the script prints, in millimetres:
     the per-axis mean and std. The mean is the constant part of the error (bias) and
       the std is the part that changes from pose to pose;
     the Euclidean error: mean, std, median and max.
+
+AI- assisted and has been reviewed
 """
 
 import argparse

@@ -16,6 +16,9 @@ Step 3  compare: for every webots_out_<model>_<arm>.csv found, match each row to
         are reported separately and left out of the statistics.
         Writes data/eval/webots_position_errors.csv and per-sample webots_errors_<model>_<arm>.csv.
 
+        AI- assisted and has been reviewed
+
+
 """
 
 import argparse
