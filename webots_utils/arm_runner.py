@@ -9,7 +9,6 @@ run_arm_controller(). For each set of joint values it:
      relative to the robot.
 
      AI- assisted and has been reviewed
-
 """
 
 import argparse
