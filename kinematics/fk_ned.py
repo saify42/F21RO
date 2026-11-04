@@ -17,6 +17,10 @@ Then joint_1 rotates the plane around z. On the Ned q1 = 0 points along +y inste
 so (ignoring the tilt below):
  
     x = -r sin(q1)     y = r cos(q1)     z = H + h      (H = 0.1715 m)
+ 
+The PROTO rotates the arm frame by 1.57 rad instead of exactly pi/2, so the arm plane leans
+sideways by about 0.0008 rad. We added this as `tilt`; it moves the TCP by up to ~0.36 mm.
+tilt=0 gives the plain model from the coursework offsets, and evaluate_fk.py compares both.
 
 AI- assisted and has been reviewed
 """

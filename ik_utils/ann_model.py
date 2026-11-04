@@ -1,6 +1,21 @@
 """
-The ONE inverse-kinematics network shared by both arms: input encoding,
-dataset loading, saving/loading a trained model and running it.
+Helper functions for the IK network (Tasks 3 and 4): building the inputs, loading the
+datasets, saving/loading models and running them.
+ 
+We use one network for both arms. Its input is [is_scara, is_ned, x, y, z], where the flags
+say which robot the target is for (SCARA = [1, 0], Ned = [0, 1]). The network needs this
+because the same x, y, z means completely different joint values on the two arms.
+x, y and z are standardised with the mean and std of the training set, because the Ned's
+workspace is much bigger than the SCARA's (the SCARA's z only covers about 0.17 m).
+ 
+The output is three normalised joint values in [-1, 1]:
+q1 = joint_1 / base_arm_motor, q2 = joint_2 / arm_motor, q3 = joint_3 / shaft_linear_motor.
+predict() clips them to [-1, 1] so the de-normalised joints never go past the limits.
+ 
+Models are saved as JSON instead of pickle. That way they don't depend on the scikit-learn
+version, and predict() only needs plain Python, so it also runs inside the Webots
+controllers without numpy.
+
 AI- assisted and has been reviewed
 """
 
