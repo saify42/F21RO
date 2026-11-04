@@ -34,13 +34,7 @@ DEF ARM ScaraT6 {
   hidden position_27_0 -0.17291896936100357
   hidden translation_28 0 0 -0.17291896936100357
   controller "scara_controller"
-  controllerArgs [
-    "--input"
-    "data/eval/webots_in_small_scara.csv"
-    "--output"
-    "data/eval/webots_out_small_scara.csv"
-    "--quit"
-  ]
+  controllerArgs []
   supervisor TRUE
   staticBase TRUE
   handSlot [
