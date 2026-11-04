@@ -155,10 +155,10 @@ Options in `controllerArgs`:
 ```
 --arm ned|scara    which robot the controller is on (default ned)
 --model NAME       uses models/ik_<NAME>.json (default large)
---tour N           moves the sphere through the first N test-set targets of that arm, 4 s each, then pauses
+--tour N           moves the sphere through the first N test-set targets of that arm, 4 s each, then switches to free mode
 ```
 
-The demo worlds are set to `--model large --tour 20`. Without `--tour` you can move the sphere yourself (select it, then shift + drag) and the arm follows it.
+The demo worlds are set to `--model large --tour 20`. In free mode (after the tour, or straight away without `--tour`) you can move the sphere yourself (select it, then shift + drag) and the arm follows it.
 
 
 ## Our results

@@ -18,8 +18,9 @@ Controller arguments (Robot node `controllerArgs`):
   --arm ned|scara    which robot this controller is attached to (default: ned)
   --model NAME       models/ik_<NAME>.json (default: large)
   --tour N           move the sphere itself through the first N test targets of this arm, holding each
-                     for HOLD_S seconds (for the video). Without --tour, drag the sphere with the mouse
-                     (select it, then shift + drag) and the arm follows.
+                     for HOLD_S seconds (for the video), then switch to free mode. In free mode (or
+                     without --tour) drag the sphere with the mouse (select it, then shift + drag) and
+                     the arm follows.
 
 AI-assisted and has been reviewed
 """
@@ -88,15 +89,18 @@ def main():
     print(f"ANN IK demo: arm={args.arm}, model=models/ik_{args.model}.json "
           f"({model['info']['config']})" + (f", touring {len(tour)} test targets" if tour else ""))
     last_command, last_print, tour_index = -math.inf, -math.inf, -1
+    touring = bool(tour)
     while robot.step(timestep) != -1:
         now = robot.getTime()
-        if tour and int(now // HOLD_S) != tour_index:          # next test target
+        if touring and int(now // HOLD_S) != tour_index:       # next test target
             tour_index = int(now // HOLD_S)
             if tour_index >= len(tour):
-                print("Tour finished.")
-                robot.simulationSetMode(Supervisor.SIMULATION_MODE_PAUSE)
-                break
-            target_node.getField("translation").setSFVec3f(arm_to_world(arm_node, tour[tour_index]))
+                # Tour done: stop moving the sphere and carry on in free mode
+                touring = False
+                print("\nTour finished. Free mode: drag the sphere (select it, then shift + drag) "
+                      "and the arm follows.")
+            else:
+                target_node.getField("translation").setSFVec3f(arm_to_world(arm_node, tour[tour_index]))
 
         target = xyz_in_arm_frame(target_node, arm_node)
         if now - last_command >= COMMAND_PERIOD:
@@ -108,7 +112,7 @@ def main():
         if now - last_print >= PRINT_PERIOD:
             expected = robot_cfg["fk"](*q)
             print(f"\ntarget   x={target[0]: .4f} y={target[1]: .4f} z={target[2]: .4f} m"
-                  + (f"   (test sample {tour_index})" if tour else ""))
+                  + (f"   (test sample {tour_index})" if touring else ""))
             print("joints   " + "  ".join(f"{n}={v: .4f}" for n, v in zip(robot_cfg["motors"], q)))
             print(f"FK of predicted joints: error to target {1000 * math.dist(expected, target):.1f} mm")
             if tcp_node is not None:
