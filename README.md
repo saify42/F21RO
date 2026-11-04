@@ -21,6 +21,7 @@ python scripts/train_network.py             # 3    training (needs numpy + sklea
 python scripts/evaluate_network.py          # 4.A  test sets, no Webots
 python scripts/webots_eval.py export        # 4.B  then run the 6 Webots runs (see below)
 python scripts/webots_eval.py compare
+  -> demo: run worlds/ned_ann_demo.wbt or worlds/scara_ann_demo.wbt in Webots (see "Video demo")
 ```
 
 
@@ -30,6 +31,7 @@ python scripts/webots_eval.py compare
 kinematics/fk_ned.py, fk_scara.py   FK for each arm (Task 1.B), also has the motor names + joint limits
 controllers/ned_controller/         Webots controllers (Task 1.A)
 controllers/scara_controller/
+controllers/ann_sphere_ik/          video demo: the arm follows the red sphere using the trained network
 webots_utils/arm_runner.py          the code both controllers share: move, wait to settle, read TCP
 ik_utils/normalisation.py           normalise / de-normalise joints to [-1, 1]
 ik_utils/ann_model.py               network input, loading datasets, save/load models, predict()
@@ -39,7 +41,7 @@ data/datasets/                      Task 2 datasets
 data/training/                      Task 3 learning curves + validation results
 models/                             the 3 trained models (ik_small, ik_medium, ik_large .json)
 data/eval/                          Task 4 results
-worlds/, protos/                    Webots worlds and the Ned robot
+worlds/, protos/                    Webots worlds and the Ned robot (ned_ann_demo.wbt, scara_ann_demo.wbt are the demo worlds)
 ```
 
 These came with the course repo and we didn't change them: `controllers/discover_devices`, `ned_keyboard`, `ned_simple`, `ned_sphere_ik`, `scara_simple`, `tcp_pose`, `scripts/ik_exact.py`, `scripts/ik_simple.py` and `protos/`.
@@ -134,6 +136,29 @@ Writes `data/eval/test_position_errors.csv`, `test_joint_errors.csv` and `test_s
 
 Samples that didn't settle (a few Ned poses where the arm touches itself) are left out of the stats and listed by `compare`.
 Put `controllerArgs []` back afterwards so the worlds go back to the 1.C setup.
+
+
+## Video demo - the network moving the arms
+
+Open `worlds/ned_ann_demo.wbt` (Ned) or `worlds/scara_ann_demo.wbt` (SCARA) in Webots and press play.
+Both run `controllers/ann_sphere_ik`, which is based on the course's `ned_sphere_ik` but uses our trained network instead of analytical IK. The same network and code drive both arms, only the arm flag, motor names and joint limits change.
+
+Every 0.05 s (simulated) it:
+1. reads the red sphere's position relative to the arm (supervisor, same as `ned_sphere_ik`)
+2. runs the network on `[is_scara, is_ned, x, y, z]` and de-normalises the 3 outputs with that robot's limits
+3. sends the joint values to the motors (the fixed joints stay at 0)
+
+Every 0.5 s it prints the target, the predicted joints, the error our FK expects for those joints and the TCP error measured by the supervisor (this one is big while the arm is still moving).
+
+Options in `controllerArgs`:
+
+```
+--arm ned|scara    which robot the controller is on (default ned)
+--model NAME       uses models/ik_<NAME>.json (default large)
+--tour N           moves the sphere through the first N test-set targets of that arm, 4 s each, then pauses
+```
+
+The demo worlds are set to `--model large --tour 20`. Without `--tour` you can move the sphere yourself (select it, then shift + drag) and the arm follows it.
 
 
 ## Our results
